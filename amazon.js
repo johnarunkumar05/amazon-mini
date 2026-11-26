@@ -21,13 +21,13 @@ const products = [
     { id: 5, name: "Monitor", price: 12000, stock: 4 }
 ];
 
-
+//db
 let users = [];
 let currentUser = null;
 let carts = {};
 let orders = [];
 
-
+//functions
 async function signup() {
     console.log("\n--SIGNUP--");
 
@@ -39,19 +39,16 @@ async function signup() {
         console.log("All fields are required!");
         return;
     }
-
     if (password.length < 6) {
         console.log("Password must contain at least 6 characters.");
         return;
     }
-
     const existingUser = users.find(user => user.email === email);
 
     if (existingUser) {
         console.log("Email already registered!");
         return;
     }
-
     const user = {
         id: users.length + 1,
         name,
