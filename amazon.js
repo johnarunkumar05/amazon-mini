@@ -91,8 +91,6 @@ function showProducts() {
         );
     });
 }
-
-
 async function addToCart() {
     showProducts();
 
@@ -207,7 +205,7 @@ async function checkout() {
 
     showCart();
 
-    console.log("\n===== PAYMENT =====");
+    console.log("\n---PAYMENT---");
     console.log("1. UPI");
     console.log("2. Credit/Debit Card");
     console.log("3. Cash on Delivery");
@@ -259,7 +257,7 @@ async function checkout() {
 
 async function userMenu() {
     while (currentUser) {
-        console.log("\n===== AMAZON MINI =====");
+        console.log("\n---AMAZON MINI---");
         console.log("1. View Products");
         console.log("2. Add to Cart");
         console.log("3. View Cart");
@@ -304,7 +302,7 @@ async function userMenu() {
 
 async function main() {
     while (true) {
-        console.log("\n===== WELCOME TO AMAZON MINI =====");
+        console.log("\n---WELCOME TO AMAZON MINI---");
         console.log("1. Signup");
         console.log("2. Login");
         console.log("3. Exit");
