@@ -26,7 +26,7 @@ function calculatePrimes(limit) {
     return count;
 }
 
-// 1. MAIN THREAD: BLOCKING
+//MAIN THREAD
 app.get('/blocking', (req, res) => {
     const start = Date.now();
     const count = calculatePrimes(5000000);
@@ -37,7 +37,7 @@ app.get('/blocking', (req, res) => {
     res.json({ method: 'Main thread', count, time });
 });
 
-// 2. WORKER THREAD
+//WORKER THREAD
 app.get('/worker', (req, res) => {
     const start = Date.now();
 
@@ -57,7 +57,7 @@ app.get('/worker', (req, res) => {
     });
 });
 
-// 3. CHILD PROCESS
+//CHILD PROCESS
 app.get('/child', (req, res) => {
     const start = Date.now();
 
@@ -78,7 +78,48 @@ app.get('/child', (req, res) => {
     });
 });
 
-// 4. FAST REQUEST
+
+//multiworker 
+app.get('/multi-worker', (req, res) => {
+    const start = Date.now();
+
+    const worker1 = new Worker(path.join(__dirname, 'multi-worker.js'), {
+        workerData: { start: 2, end: 2500000 }
+    });
+
+    const worker2 = new Worker(path.join(__dirname, 'multi-worker.js'), {
+        workerData: { start: 2500001, end: 5000000 }
+    });
+
+    const results = [];
+
+    worker1.on('message', (count) => {
+        results[0] = count;
+        checkCompletion();
+    });
+
+    worker2.on('message', (count) => {
+        results[1] = count;
+        checkCompletion();
+    });
+
+    function checkCompletion() {
+        if (results.length === 2) {
+            res.json({
+                method: 'Two workers',
+                worker1: results[0],
+                worker2: results[1],
+                totalPrimes: results[0] + results[1],
+                time: Date.now() - start
+            });
+        }
+    }
+
+    worker1.on('error', err => res.status(500).send(err.message));
+    worker2.on('error', err => res.status(500).send(err.message));
+});
+
+//FAST REQUEST
 app.get('/fast', (req, res) => {
     console.log('Fast request received');
     res.send('Fast request completed!');
@@ -86,4 +127,8 @@ app.get('/fast', (req, res) => {
 
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
+    console.log("http://localhost:3000/blocking");
+    console.log("http://localhost:3000/worker");
+    console.log("http://localhost:3000/child");
+    console.log("http://localhost:3000/fast");
 });
