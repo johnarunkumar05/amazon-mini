@@ -1,0 +1,29 @@
+
+#heading {
+    color: blue;
+    text-align: center;
+}
+.btn {
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    margin: 5px;
+    color: white;
+}
+.primary {
+    background-color: blue;
+}
+.success {
+    background-color: green;
+}
+.danger {
+    background-color: red;
+}
+.message {
+    font-size: 20px;
+    color: gray;
+}
+.highlight {
+    background-color: yellow;
+    font-weight: bold;
+}
