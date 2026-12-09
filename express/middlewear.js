@@ -1,19 +1,33 @@
 const express = require("express");
 const app = express();
 
-app.use((req, res, next) => {
-    console.log("Middleware 1");
+// Middleware
+function logger(req, res, next) {
+    console.log(`${req.method} ${req.url}`);
     next();
-});
+}
+function authenticate(req, res, next) {
+    // Authentication logic here
+    if (req.headers.authorization !== "Bearer mysecrettoken") {
+        return res.status(401).json({ message: "Unauthorized" });
+    }
+    else{
+        next();
+    }
+}
+// Register middleware
+app.use(logger);
+app.use(authenticate);
 
-app.use((req, res, next) => {
-    console.log("Middleware 2");
-    next();
-});
-
+// Routes
 app.get("/", (req, res) => {
-    console.log("Route handler");
-    res.send("Hello!");
+    res.send("Home Page");
 });
 
-app.listen(3000);
+app.get("/about", (req, res) => {
+    res.send("About Page");
+});
+
+app.listen(3000, () => {
+    console.log("Server running on port 3000");
+});
