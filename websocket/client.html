@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>WebSocket Demo</h2>
+
+<button onclick="sendMessage()">Send Message</button>
+
+<p id="output"></p>
+
+<script>
+    const socket = new WebSocket("ws://localhost:8080");
+
+    socket.onopen = () => {
+        console.log("Connected!");
+    };
+
+    socket.onmessage = (event) => {
+        document.getElementById("output").innerText =
+            event.data;
+    };
+
+    function sendMessage() {
+        socket.send("Hello from browser!");
+    }
+
+</script>
+
+</body>
+</html>
