@@ -55,7 +55,7 @@ async function deleteTask(req,res,next){
 module.exports = {
     getAllTasks,
     getTaskById,
-    createTask,
+    createTassk,
     updateTaskCompleted,
     deleteTask
 };
