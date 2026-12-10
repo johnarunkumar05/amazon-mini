@@ -6,5 +6,5 @@ const controller = require("../controllers/userController");
 router.get("/", controller.getUsers);
 router.get("/:id", controller.getUser);
 router.post("/", controller.addUser);
-
+router.delete("/:id", controller.deleteUserdetail);
 module.exports = router;

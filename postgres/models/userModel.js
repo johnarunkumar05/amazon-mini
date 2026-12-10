@@ -26,8 +26,16 @@ async function createUser(name, email) {
     return result.rows[0];
 }
 
+async function deleteUser(id){
+    const result = await pool.query(
+        "delete from users where id =$1",
+        [id]
+    )
+    return result
+}
 module.exports = {
     getAllUsers,
     getUserById,
-    createUser
+    createUser,
+    deleteUser
 };

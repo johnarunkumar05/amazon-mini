@@ -36,20 +36,23 @@ async function addUser(req, res, next) {
         next(error);
     }
 }
-async function deleteUserdetail(req,res,next){
-    try{
-        const{ email} = req.body;
-        const result = await User.deleteUser(email)
-        if(result.rowCount === 0){
+async function deleteUserdetail(req, res, next) {
+    try {
+        const id = req.params.id;
+
+        const result = await User.deleteUser(id);
+
+        if (result.rowCount === 0) {
             return res.status(404).json({
                 message: "User not found"
             });
         }
+
         res.json({
             message: "User deleted successfully"
         });
-    }
-    catch(error){
+
+    } catch (error) {
         next(error);
     }
 }
