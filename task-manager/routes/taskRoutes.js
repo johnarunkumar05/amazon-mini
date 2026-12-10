@@ -10,7 +10,7 @@ const {
     getTask,
     updateTask,
     deleteTask
-} = require("../controllers/taskController");
+} = require("../controllers/taskcontroller");
 
 const { z } = require("zod");
 

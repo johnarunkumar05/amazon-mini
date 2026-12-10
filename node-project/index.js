@@ -25,7 +25,7 @@ app.put('/students/:name',(req,res)=>{
         found.age=req.body.age
         res.status(200).write('student updated')
         res.end()
-    }
+    }   
     else{
         arr.push({name:req.params.name,age:req.body.age})
         res.status(201).write('student created')
