@@ -131,4 +131,5 @@ app.listen(PORT, () => {
     console.log("http://localhost:3000/worker");
     console.log("http://localhost:3000/child");
     console.log("http://localhost:3000/fast");
+    console.log("http://localhost:3000/multi-worker");
 });
